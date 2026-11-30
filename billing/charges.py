@@ -16,7 +16,7 @@ def cancel_charge(
 ) -> dict[str, Any]:
     """Cancel an existing charge via DELETE /v1/charges."""
     response = requests.delete(
-        f"{BASE_URL}/v1/charges",
+        f"{BASE_URL}/v2/charges",
         json={"id": charge_id},
         headers={"Authorization": f"Bearer {api_key}"},
         timeout=timeout,
