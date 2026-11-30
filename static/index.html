@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Billing</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><span class="mark"></span>Acme Billing</div>
+      <nav class="nav" aria-label="Main">
+        <a href="#/payments" data-route="payments">Payments</a>
+        <a href="#/transfers" data-route="transfers">Transfers</a>
+      </nav>
+      <div class="side-foot">
+        <div class="who">
+          <span class="avatar">JL</span>
+          <span>Jordan Lee<br><small>Acme Inc.</small></span>
+        </div>
+        <div class="vendor">Connected to PaymentsCo API <b id="api-version">v1</b></div>
+      </div>
+    </aside>
+
+    <main class="main" id="view"></main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

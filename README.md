@@ -1,20 +1,22 @@
 # My Python App Consumer Service
 
-Python consumer service calling the PaymentsCo API (`https://api.paymentsco.com`), with a lightweight live UI for demonstrating before/after breaking API changes and APISync remediation PRs.
+Acme Billing, a small payments app built on the PaymentsCo API (`https://api.paymentsco.com`). It is the consumer repo used to demo APISync catching upstream breaking changes and opening fix PRs.
 
-## Modules
+## Layout
 
-- `billing/charges.py`: Cancels charges (`DELETE /v1/charges`)
-- `billing/payments.py`: Lists payments (`GET /v1/payments`)
-- `billing/checkout.py`: Creates payments (`POST /v1/payments`)
-- `billing/transfers.py`: Initiates transfers (`POST /v1/transfers`)
-- `web.py`: Visual demo UI validating calls against `../paymentsco-apivendor/openapi.yaml`
+- `billing/charges.py`: cancel a charge (`DELETE /v1/charges`)
+- `billing/payments.py`: list payments (`GET /v1/payments`)
+- `billing/checkout.py`: create a payment (`POST /v1/payments`)
+- `billing/transfers.py`: send a transfer (`POST /v1/transfers`)
+- `web.py` + `static/`: the app UI (Payments and Transfers pages)
+- `contract_emulator.py`: local stand-in for the PaymentsCo API, validated against the OpenAPI spec
 
-## Run the Visual Demo UI
+## Run
 
 ```bash
-cd /home/habanera/Documents/Projects/my-python-app-consumer-service
 ../APISync/backend/.venv/bin/uvicorn web:app --reload --port 5050
 ```
 
 Open `http://localhost:5050`.
+
+The stand-in reads `../paymentsco-apivendor/openapi.yaml` on every request, so running `./demo.sh break` or `./demo.sh reset` in that repo changes the app's behaviour immediately. Add `?spec=v1` or `?spec=v2` to the URL to pin a version instead.
