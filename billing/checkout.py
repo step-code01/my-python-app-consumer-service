@@ -17,7 +17,7 @@ def create_payment(
     """Create a new payment charge via POST /v1/payments."""
     response = requests.post(
         f"{BASE_URL}/v1/payments",
-        json={"amount": amount},
+        json={"amount": amount, "currency": "USD"},
         headers={"Authorization": f"Bearer {api_key}"},
         timeout=timeout,
     )
