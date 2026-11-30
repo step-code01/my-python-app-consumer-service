@@ -17,7 +17,7 @@ def list_payments(
     """Fetch recent payments filtered by currency."""
     response = httpx.get(
         f"{BASE_URL}/v1/payments",
-        params={"currency": "usd", "limit": limit},
+        params={"limit": limit},
         headers={"Authorization": f"Bearer {api_key}"},
         timeout=timeout,
     )
